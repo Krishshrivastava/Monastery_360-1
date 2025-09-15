@@ -86,7 +86,9 @@ function populateMonasteryDetails(monastery) {
 
 // Function to initialize 360° panorama viewer
 function initializePanorama(monastery) {
-    // Sample panorama data (in a real application, this would come from the backend)
+    // Use a unique 360° image for each monastery based on its name (spaces replaced with underscores, lowercase)
+    const baseName = monastery.name.replace(/\s+/g, '_').toLowerCase();
+    const panoramaImg = `images/${baseName}-360.jpg`;
     const panoramaConfig = {
         "default": {
             "firstScene": "entrance",
@@ -94,7 +96,6 @@ function initializePanorama(monastery) {
             "sceneFadeDuration": 1000,
             "autoLoad": true
         },
-        
         "scenes": {
             "entrance": {
                 "title": "Entrance",
@@ -102,7 +103,7 @@ function initializePanorama(monastery) {
                 "pitch": 0,
                 "yaw": 0,
                 "type": "equirectangular",
-                "panorama": "https://pannellum.org/images/alma.jpg", // Placeholder panorama image
+                "panorama": panoramaImg,
                 "hotSpots": [
                     {
                         "pitch": -2.1,
@@ -125,7 +126,7 @@ function initializePanorama(monastery) {
                 "pitch": 0,
                 "yaw": 0,
                 "type": "equirectangular",
-                "panorama": "https://pannellum.org/images/bma-1.jpg", // Placeholder panorama image
+                "panorama": panoramaImg,
                 "hotSpots": [
                     {
                         "pitch": -0.6,
@@ -155,25 +156,90 @@ function initializePanorama(monastery) {
                 "pitch": 0,
                 "yaw": 0,
                 "type": "equirectangular",
-                "panorama": "https://pannellum.org/images/misery-bay-lake-superior-provincial-park-ontario-canada.jpg", // Placeholder panorama image
+                "panorama": panoramaImg,
                 "hotSpots": [
-                    {
-                        "pitch": -0.6,
-                        "yaw": 37.1,
-                        "type": "scene",
-                        "text": "Main Prayer Hall",
-                        "sceneId": "prayer_hall"
-                    },
-                    {
-                        "pitch": -1.5,
-                        "yaw": 222.6,
-                        "type": "info",
-                        "text": "16th Century Buddha Statue"
-                    }
+                    // ...existing code...
                 ]
             }
         }
     };
+        // Use a unique 360° image for each monastery based on its name (spaces replaced with underscores, lowercase)
+        const baseName = monastery.name.replace(/\s+/g, '_').toLowerCase();
+        const panoramaImg = `images/${baseName}-360.jpg`;
+        const panoramaConfig = {
+            "default": {
+                "firstScene": "entrance",
+                "author": "Monasteries 360°",
+                "sceneFadeDuration": 1000,
+                "autoLoad": true
+            },
+            "scenes": {
+                "entrance": {
+                    "title": "Entrance",
+                    "hfov": 110,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": panoramaImg,
+                    "hotSpots": [
+                        {
+                            "pitch": -2.1,
+                            "yaw": 132.9,
+                            "type": "scene",
+                            "text": "Main Prayer Hall",
+                            "sceneId": "prayer_hall"
+                        },
+                        {
+                            "pitch": -1.5,
+                            "yaw": 222.6,
+                            "type": "info",
+                            "text": "Entrance Gate"
+                        }
+                    ]
+                },
+                "prayer_hall": {
+                    "title": "Main Prayer Hall",
+                    "hfov": 110,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": panoramaImg,
+                    "hotSpots": [
+                        {
+                            "pitch": -0.6,
+                            "yaw": 37.1,
+                            "type": "scene",
+                            "text": "Entrance",
+                            "sceneId": "entrance"
+                        },
+                        {
+                            "pitch": -2.1,
+                            "yaw": 132.9,
+                            "type": "scene",
+                            "text": "Buddha Statue",
+                            "sceneId": "buddha_statue"
+                        },
+                        {
+                            "pitch": -1.5,
+                            "yaw": 222.6,
+                            "type": "info",
+                            "text": "Ancient Thangka Paintings"
+                        }
+                    ]
+                },
+                "buddha_statue": {
+                    "title": "Buddha Statue",
+                    "hfov": 110,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": panoramaImg,
+                    "hotSpots": [
+                        // ...existing code...
+                    ]
+                }
+            }
+        };
     
     // Initialize pannellum viewer
     const viewer = pannellum.viewer('panorama', panoramaConfig);
@@ -309,94 +375,83 @@ function initializeMap(monastery) {
 
 // Function to initialize gallery
 function initializeGallery(monastery) {
-    // Sample gallery data (in a real application, this would come from the backend)
-    const galleryData = {
-        photos: [
-            { src: 'images/Dubdi_Monastery_2.jpeg', caption: 'Main Entrance' },
-            { src: 'images/Dubdi_Monastery_2.jpeg', caption: 'Prayer Hall' },
-            { src: 'images/Dubdi_Monastery_2.jpeg', caption: 'Buddha Statue' },
-            { src: 'images/Dubdi_Monastery_2.jpeg', caption: 'Monastery Courtyard' },
-            { src: 'images/Dubdi_Monastery_2.jpeg', caption: 'Prayer Wheels' },
-            { src: 'images/Dubdi_Monastery_2.jpeg', caption: 'Rooftop View' }
-        ],
-        manuscripts: [
-            { src: 'images/placeholder.jpg', caption: 'Ancient Buddhist Text (15th Century)' },
-            { src: 'images/placeholder.jpg', caption: 'Tibetan Prayer Manuscript' },
-            { src: 'images/placeholder.jpg', caption: 'Illustrated Buddhist Scripture' },
-            { src: 'images/placeholder.jpg', caption: 'Historical Document on Palm Leaf' }
-        ],
-        murals: [
-            { src: 'images/placeholder.jpg', caption: 'Wheel of Life Mural' },
-            { src: 'images/placeholder.jpg', caption: 'Buddha\'s Life Story' },
-            { src: 'images/placeholder.jpg', caption: 'Celestial Deities' },
-            { src: 'images/placeholder.jpg', caption: 'Guardian Deities' }
-        ],
-        artifacts: [
-            { src: 'images/placeholder.jpg', caption: 'Ceremonial Mask' },
-            { src: 'images/placeholder.jpg', caption: 'Ritual Objects' },
-            { src: 'images/placeholder.jpg', caption: 'Ancient Prayer Bell' },
-            { src: 'images/placeholder.jpg', caption: 'Butter Lamp Holder' }
-        ]
-    };
-    
-    // Populate gallery grids
-    for (const category in galleryData) {
-        const galleryGrid = document.getElementById(category);
-        if (galleryGrid) {
-            galleryData[category].forEach((item, index) => {
-                const galleryItem = document.createElement('div');
-                galleryItem.className = 'gallery-item';
-                galleryItem.innerHTML = `
-                    <img src="${item.src}" alt="${item.caption}" onerror="this.src='images/placeholder.jpg'">
-                    <div class="gallery-item-caption">${item.caption}</div>
-                `;
-                
-                // Add click event for lightbox
-                galleryItem.addEventListener('click', function() {
-                    openLightbox(galleryData[category], index);
-                });
-                
-                galleryGrid.appendChild(galleryItem);
-            });
+    // Use a unique 360° image for each monastery based on its name (spaces replaced with underscores, lowercase)
+    const baseName = monastery.name.replace(/\s+/g, '_').toLowerCase();
+    const panoramaImg = `images/${baseName}-360.jpg`;
+    const panoramaConfig = {
+        "default": {
+            "firstScene": "entrance",
+            "author": "Monasteries 360°",
+            "sceneFadeDuration": 1000,
+            "autoLoad": true
+        },
+        "scenes": {
+            "entrance": {
+                "title": "Entrance",
+                "hfov": 110,
+                "pitch": 0,
+                "yaw": 0,
+                "type": "equirectangular",
+                "panorama": panoramaImg,
+                "hotSpots": [
+                    {
+                        "pitch": -2.1,
+                        "yaw": 132.9,
+                        "type": "scene",
+                        "text": "Main Prayer Hall",
+                        "sceneId": "prayer_hall"
+                    },
+                    {
+                        "pitch": -1.5,
+                        "yaw": 222.6,
+                        "type": "info",
+                        "text": "Entrance Gate"
+                    }
+                ]
+            },
+            "prayer_hall": {
+                "title": "Main Prayer Hall",
+                "hfov": 110,
+                "pitch": 0,
+                "yaw": 0,
+                "type": "equirectangular",
+                "panorama": panoramaImg,
+                "hotSpots": [
+                    {
+                        "pitch": -0.6,
+                        "yaw": 37.1,
+                        "type": "scene",
+                        "text": "Entrance",
+                        "sceneId": "entrance"
+                    },
+                    {
+                        "pitch": -2.1,
+                        "yaw": 132.9,
+                        "type": "scene",
+                        "text": "Buddha Statue",
+                        "sceneId": "buddha_statue"
+                    },
+                    {
+                        "pitch": -1.5,
+                        "yaw": 222.6,
+                        "type": "info",
+                        "text": "Ancient Thangka Paintings"
+                    }
+                ]
+            },
+            "buddha_statue": {
+                "title": "Buddha Statue",
+                "hfov": 110,
+                "pitch": 0,
+                "yaw": 0,
+                "type": "equirectangular",
+                "panorama": panoramaImg,
+                "hotSpots": [
+                    // ...existing code...
+                ]
+            }
         }
-    }
-    
-    // Gallery tab switching
-    const galleryTabs = document.querySelectorAll('.gallery-tab');
-    const galleryGrids = document.querySelectorAll('.gallery-grid');
-    
-    galleryTabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            // Remove active class from all tabs and grids
-            galleryTabs.forEach(t => t.classList.remove('active'));
-            galleryGrids.forEach(g => g.classList.remove('active'));
-            
-            // Add active class to clicked tab and corresponding grid
-            this.classList.add('active');
-            const galleryId = this.getAttribute('data-gallery');
-            document.getElementById(galleryId).classList.add('active');
-        });
-    });
-    
-    // Create lightbox elements
-    if (!document.querySelector('.lightbox')) {
-        const lightbox = document.createElement('div');
-        lightbox.className = 'lightbox';
-        lightbox.innerHTML = `
-            <div class="lightbox-content">
-                <button class="lightbox-close">&times;</button>
-                <img class="lightbox-image" src="" alt="">
-                <div class="lightbox-caption"></div>
-                <div class="lightbox-nav">
-                    <button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
-                    <button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
-                </div>
-            </div>
-        `;
-        document.body.appendChild(lightbox);
-        
-        // Close lightbox when clicking close button or outside the image
-        const closeBtn = lightbox.querySelector('.lightbox-close');
+    };
         closeBtn.addEventListener('click', closeLightbox);
         
         lightbox.addEventListener('click', function(e) {
